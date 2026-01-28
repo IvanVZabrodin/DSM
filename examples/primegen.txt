@@ -1,0 +1,39 @@
+var cnum r2 3
+var count r3 1
+out 2
+
+label main
+jmp check_primality
+label primeret
+je r4 0 noprime
+inc count
+add data count r6
+out cnum
+mst r6 cnum
+
+label noprime
+add cnum 2 r2
+jgt cnum 30 finish
+jmp main
+
+label finish
+hlt
+
+label check_primality
+mov r4 0
+mov r5 0
+mov r6 data
+
+label primemain
+mld r6 r7
+mod cnum r7
+je r1 0 primeret
+inc r5
+inc r6
+
+jne r5 count primemain
+mov r4 1
+jmp primeret
+
+label data
+2

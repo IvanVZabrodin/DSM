@@ -1,0 +1,64 @@
+--- Info ---
+A 35 bit computer that runs in desmos.
+
+Each instruction can have up to 3 arguments (a, b, c)
+
+--- To Machine code ---
+Each instruction (with argument) is 51 bits (will find a better way, but its desmos so dont care):
+MSB ############## ##  ############## ##  ############## ##  ##### LSB
+         c                    b                  a           instr
+
+Each argument is split into a two bit type and then the actual value. The type can be:
+0 (00) - undefined
+1 (01) - value
+2 (10) - memory address
+3 (11) - register number
+
+--- Memory ---
+The current program is stored in memory, starting at m1 (might change or add a org option). Memory can dynamically be accessed or set with mld and mst. Current size is 2^10 numbers (one instruction (including arguments) is one number), like a list of numbers instead of bits (no max per element except from desmos limitations, but argument values have to be < 2^15, as they are interpreted as 14+2 bit regions).
+
+--- Registers ---
+There are 16 registers (might change), indexed from 1-16 (inclusive)
+R1 is the accumulator default
+R16 is the input buffer default
+
+--- Arguments ---
+The arguments can be (unless it does not make sense):
+a value (denoted normally)
+a memory address (prefixed with "m")
+a register number (prefixed with "r")
+a pc skip (prefixed with "l") - l2 means the memory address 2 after the current instruction
+
+--- Labels ---
+Lines starting with `label` become the memory location with the name, so they can be used as pointers to data or as jmp locations
+
+Calling (call + ret) coming soon
+
+--- Variables ---
+Lines starting with `var` have the format `var name loc def?`. If def is set the line `mov loc def` is added. Any references to the name are the same as just using loc. If def is not set, the location of the declaration does not matter, but if it is set its location determines when it is set. loc can be a register or a memory address (like r3 or m52)
+
+--- Comments ---
+From a # to the end of line
+
+--- Instructions ---
+0	noop			- no operation this cycle
+1	add a b c?		- put a + b into c or accumulator
+2	sub a b c?		- put a - b into c or accumulator
+3	mul a b c?		- put a * b into c or accumulator
+4	div a b c?		- put a // b into c or accumulator
+5	mod a b c?		- put a % b into c or accumulator
+6	mld a b			- load the value at memory address a into b
+7	rld a b			- load the value at register number a into b
+8	out a			- put a into the output stack
+9	mov a, b		- move b into a
+10	hlt				- stop
+11	jmp a			- set pc to a
+12	je a b c		- set pc to c if a == b
+13	jne a b c		- set pc to c if a != b
+14	jgt	a b c		- set pc to c if a > b
+15	jlt a b c		- set pc to c if a < b
+16	mst a b			- set the value at memory address a to b
+16	rst a b			- set the value at register number a to b
+17	inc a			- increment a
+18	dec a			- decrement a
+19	read a			- pop the latest input from the input buffer into a or r16
