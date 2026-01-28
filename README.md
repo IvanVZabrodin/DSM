@@ -1,3 +1,5 @@
+https://www.desmos.com/calculator/wnyxznhxkn
+
 # How to build
 
 Compile it with `g++ assembler.cpp -o dsm`
@@ -46,27 +48,27 @@ Labels are denoted by `label`, and just point to the memory address of the line 
 Variables are denoted by `var`, and have the arguments of `name`, `loc` and `def?`. `name` is the name used to refer to it, `loc` is the literal that it actually is, and `def?` is optional and gives `loc` a default value (in reality it just places a `mov` instruction at the location of the declaration). They are unscoped.
 
 ## Instructions
-0	`noop`			    - no operation this cycle
-1	`add a b c?`		- put a + b into c or accumulator
-2	`sub a b c?`		- put a - b into c or accumulator
-3	`mul a b c?`		- put a * b into c or accumulator
-4	`div a b c?`		- put a // b into c or accumulator
-5	`mod a b c?`		- put a % b into c or accumulator
-6	`mld a b`			- load the value at memory address a into b
-7	`rld a b`			- load the value at register number a into b
-8	`out a`			    - put a into the output stack
-9	`mov a, b`		    - move b into a
-10	`hlt`				- stop
-11	`jmp a`			    - set pc to a
-12	`je a b c`		    - set pc to c if a == b
-13	`jne a b c`		    - set pc to c if a != b
-14	`jgt	a b c`		- set pc to c if a > b
-15	`jlt a b c`		    - set pc to c if a < b
-16	`mst a b`			- set the value at memory address a to b
-16	`rst a b`			- set the value at register number a to b
-17	`inc a`			    - increment a
-18	`dec a`			    - decrement a
-19	`read a`			- pop the latest input from the input buffer into a or r16
+0	`noop`			    - no operation this cycle <br>
+1	`add a b c?`		- put a + b into c or accumulator<br>
+2	`sub a b c?`		- put a - b into c or accumulator<br>
+3	`mul a b c?`		- put a * b into c or accumulator<br>
+4	`div a b c?`		- put a // b into c or accumulator<br>
+5	`mod a b c?`		- put a % b into c or accumulator<br>
+6	`mld a b`			- load the value at memory address a into b<br>
+7	`rld a b`			- load the value at register number a into b<br>
+8	`out a`			    - put a into the output stack<br>
+9	`mov a, b`		    - move b into a<br>
+10	`hlt`				- stop<br>
+11	`jmp a`			    - set pc to a<br>
+12	`je a b c`		    - set pc to c if a == b<br>
+13	`jne a b c`		    - set pc to c if a != b<br>
+14	`jgt	a b c`		- set pc to c if a > b<br>
+15	`jlt a b c`		    - set pc to c if a < b<br>
+16	`mst a b`			- set the value at memory address a to b<br>
+16	`rst a b`			- set the value at register number a to b<br>
+17	`inc a`			    - increment a<br>
+18	`dec a`			    - decrement a<br>
+19	`read a`			- pop the latest input from the input buffer into a or r16<br>
 
 # Running the code
 
