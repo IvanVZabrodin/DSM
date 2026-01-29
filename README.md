@@ -47,6 +47,10 @@ Labels are denoted by `label`, and just point to the memory address of the line 
 
 Variables are denoted by `var`, and have the arguments of `name`, `loc` and `def?`. `name` is the name used to refer to it, `loc` is the literal that it actually is, and `def?` is optional and gives `loc` a default value (in reality it just places a `mov` instruction at the location of the declaration). They are unscoped.
 
+## Allocating memory
+
+Memory can be allocated using `times`, with the first argument being the number of addresses being allocated, and the second argument being the value.
+
 ## Instructions
 0	`noop`			    - no operation this cycle <br>
 1	`add a b c?`		- put a + b into c or accumulator<br>
@@ -64,7 +68,7 @@ Variables are denoted by `var`, and have the arguments of `name`, `loc` and `def
 13	`jne a b c`		    - set pc to c if a != b<br>
 14	`jgt	a b c`		- set pc to c if a > b<br>
 15	`jlt a b c`		    - set pc to c if a < b<br>
-16	`mst a b`			- set the value at memory address a to b<br>
+16	`mst a b`			- set the value at memory address a (as a literal, i.e a could be 4 and it would be mem 4) to b<br>
 16	`rst a b`			- set the value at register number a to b<br>
 17	`inc a`			    - increment a<br>
 18	`dec a`			    - decrement a<br>

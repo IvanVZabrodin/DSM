@@ -1,5 +1,5 @@
 --- Info ---
-A 35 bit computer that runs in desmos.
+A 51 bit computer that runs in desmos.
 
 Each instruction can have up to 3 arguments (a, b, c)
 
